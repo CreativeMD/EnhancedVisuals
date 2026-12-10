@@ -28,7 +28,6 @@ import team.creative.enhancedvisuals.api.type.VisualType;
 import team.creative.enhancedvisuals.client.sound.PositionedSound;
 import team.creative.enhancedvisuals.client.sound.SoundMuteHandler;
 import team.creative.enhancedvisuals.client.sound.TickedSound;
-import team.creative.enhancedvisuals.common.event.EVEvents;
 import team.creative.enhancedvisuals.common.visual.VisualRegistry;
 
 public class EVManagerClient implements EVManager {
@@ -55,7 +54,7 @@ public class EVManagerClient implements EVManager {
     }
     
     public void onTick(@Nullable Player player) {
-        boolean areEyesInWater = player != null && EVEvents.areEyesInWater(player);
+        boolean areEyesInWater = player != null && player.isUnderWater();
         
         synchronized (visuals) {
             for (Iterator<Visual> iterator = visuals.iterator(); iterator.hasNext();) {

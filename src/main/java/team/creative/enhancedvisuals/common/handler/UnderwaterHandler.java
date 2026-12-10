@@ -8,7 +8,6 @@ import team.creative.enhancedvisuals.api.Visual;
 import team.creative.enhancedvisuals.api.VisualHandler;
 import team.creative.enhancedvisuals.api.type.VisualType;
 import team.creative.enhancedvisuals.api.type.VisualTypeBlur;
-import team.creative.enhancedvisuals.common.event.EVEvents;
 
 public class UnderwaterHandler extends VisualHandler {
     
@@ -36,7 +35,7 @@ public class UnderwaterHandler extends VisualHandler {
         }
         
         if (player != null) {
-            double aimed = EVEvents.areEyesInWater(player) ? intensity : 0;
+            double aimed = player.isUnderWater() ? intensity : 0;
             
             if (blurVisual.getOpacityInternal() < aimed)
                 blurVisual.setOpacityInternal((float) Math.min(blurVisual.getOpacityInternal() + fadeFactor, aimed));

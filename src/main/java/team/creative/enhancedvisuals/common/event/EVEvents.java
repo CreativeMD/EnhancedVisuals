@@ -16,7 +16,6 @@ import team.creative.enhancedvisuals.EnhancedVisuals;
 import team.creative.enhancedvisuals.common.packet.DamagePacket;
 import team.creative.enhancedvisuals.common.packet.ExplosionPacket;
 import team.creative.enhancedvisuals.common.packet.PotionPacket;
-import team.creative.enhancedvisuals.mixin.EntityAccessor;
 
 public class EVEvents {
     
@@ -50,9 +49,5 @@ public class EVEvents {
         if (EnhancedVisuals.CONFIG.enableDamageDebug)
             target.sendSystemMessage(Component.literal(source.getMsgId() + "," + source.getLocalizedDeathMessage(target).getString()));
         EnhancedVisuals.NETWORK.sendToClient(new DamagePacket(target, source, damage), (ServerPlayer) target);
-    }
-    
-    public static boolean areEyesInWater(Player player) {
-        return ((EntityAccessor) player).getWasEyeInWater();
     }
 }

@@ -4,7 +4,6 @@
     "server": [
     ],
     "mixins": [
-        "EntityAccessor",
         "ExplosionMixin",
         "PlayerMixin",
         "ProjectileMixin"

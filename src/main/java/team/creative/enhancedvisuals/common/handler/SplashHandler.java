@@ -12,7 +12,6 @@ import team.creative.enhancedvisuals.api.VisualHandler;
 import team.creative.enhancedvisuals.api.event.SplashEvent;
 import team.creative.enhancedvisuals.api.type.VisualType;
 import team.creative.enhancedvisuals.api.type.VisualTypeBlur;
-import team.creative.enhancedvisuals.common.event.EVEvents;
 
 public class SplashHandler extends VisualHandler {
     
@@ -30,7 +29,7 @@ public class SplashHandler extends VisualHandler {
     @Override
     public void tick(@Nullable Player player) {
         if (player != null) {
-            boolean isInWater = EVEvents.areEyesInWater(player);
+            boolean isInWater = player.isUnderWater();
             if (isInWater != wasInWater) {
                 SplashEvent event = new SplashEvent(player);
                 CreativeCore.loader().postForge(event);
