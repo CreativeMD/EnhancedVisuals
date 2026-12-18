@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "id": "enhancedvisuals",
-    "version": "1.8.34",
+    "version": "1.8.36",
     "name": "EnhancedVisuals",
     "description": "Experience realism and extra video effects for your in-game experience.",
     "authors": [
@@ -27,6 +27,6 @@
         "fabricloader": ">=0.14.0",
         "fabric-api": "*",
         "minecraft": ">=1.20",
-        "creativecore": ">=2.11.5"
+        "creativecore": ">=2.12.44"
     }
 }

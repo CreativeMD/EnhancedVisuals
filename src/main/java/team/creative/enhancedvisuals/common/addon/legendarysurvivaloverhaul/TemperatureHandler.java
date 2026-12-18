@@ -3,8 +3,10 @@ package team.creative.enhancedvisuals.common.addon.legendarysurvivaloverhaul;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.world.entity.player.Player;
+import sfiomn.legendarysurvivaloverhaul.api.temperature.ITemperatureCapability;
 import sfiomn.legendarysurvivaloverhaul.api.temperature.TemperatureEnum;
 import sfiomn.legendarysurvivaloverhaul.common.capabilities.temperature.TemperatureProvider;
+import team.creative.creativecore.CreativeCore;
 import team.creative.creativecore.common.config.api.CreativeConfig;
 import team.creative.enhancedvisuals.api.Visual;
 import team.creative.enhancedvisuals.api.VisualHandler;
@@ -52,9 +54,9 @@ public class TemperatureHandler extends VisualHandler {
         double aimedFreeze = neutralIntensity;
         TemperatureEnum temp = TemperatureEnum.NORMAL;
         if (player != null && player.isAlive()) {
-            var data = player.getCapability(TemperatureProvider.TEMPERATURE_CAPABILITY);
-            if (data.isPresent())
-                temp = data.orElse(null).getTemperatureEnum();
+            ITemperatureCapability data = (ITemperatureCapability) CreativeCore.loader().getCapability(player, TemperatureProvider.TEMPERATURE_CAPABILITY);
+            if (data != null)
+                temp = data.getTemperatureEnum();
         }
         
         switch (temp) {

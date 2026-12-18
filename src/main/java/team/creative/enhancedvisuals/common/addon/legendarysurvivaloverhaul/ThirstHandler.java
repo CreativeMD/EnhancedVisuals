@@ -11,7 +11,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import sfiomn.legendarysurvivaloverhaul.api.thirst.IThirstCapability;
 import sfiomn.legendarysurvivaloverhaul.common.capabilities.thirst.ThirstProvider;
+import team.creative.creativecore.CreativeCore;
 import team.creative.creativecore.common.config.api.CreativeConfig;
 import team.creative.creativecore.common.config.premade.IntMinMax;
 import team.creative.enhancedvisuals.EnhancedVisuals;
@@ -55,9 +57,9 @@ public class ThirstHandler extends VisualHandler {
     public Visual focusVisual;
     
     public double getThirst(Player player) {
-        var thirst = player.getCapability(ThirstProvider.THIRST_CAPABILITY);
-        if (thirst.isPresent())
-            return thirst.orElse(null).getHydrationLevel();
+        IThirstCapability thirst = (IThirstCapability) CreativeCore.loader().getCapability(player, ThirstProvider.THIRST_CAPABILITY);
+        if (thirst != null)
+            return thirst.getHydrationLevel();
         return 20;
     }
     
