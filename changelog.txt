@@ -1,3 +1,6 @@
+1.8.37
+Make underwater effect go away when player has conduit power effect (suggested by Alextwicle)
+
 1.8.36
 Made use of vanilla resource pool when rendering shader (possible performance improvement)
 
