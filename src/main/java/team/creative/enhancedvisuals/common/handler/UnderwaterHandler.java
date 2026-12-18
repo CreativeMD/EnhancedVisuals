@@ -2,6 +2,7 @@ package team.creative.enhancedvisuals.common.handler;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import team.creative.creativecore.common.config.api.CreativeConfig;
 import team.creative.enhancedvisuals.api.Visual;
@@ -36,6 +37,8 @@ public class UnderwaterHandler extends VisualHandler {
         
         if (player != null) {
             double aimed = player.isUnderWater() ? intensity : 0;
+            if (player.hasEffect(MobEffects.CONDUIT_POWER))
+                aimed = 0;
             
             if (blurVisual.getOpacityInternal() < aimed)
                 blurVisual.setOpacityInternal((float) Math.min(blurVisual.getOpacityInternal() + fadeFactor, aimed));
